@@ -1,0 +1,54 @@
+# =====================================================================
+# Service-desk / PSA RCA config.  EDIT THE RIGHT-HAND SIDE to match your
+# export headers. Left side = canonical name the scripts use; do not change it.
+# Anything you don't have, leave as-is or set to null -- it degrades gracefully.
+# The bundled sample_tickets.csv (from 00_generate_sample.py) already uses these
+# default headers, so it runs out of the box.
+# =====================================================================
+columns:
+  ticket_id: "Ticket Nbr"
+  company: "Company"
+  board: "Board"
+  ticket_type: "Type"
+  subtype: "SubType"
+  item: "Item"
+  priority: "Priority"
+  status: "Status"
+  source: "Source"
+  tech: "Resources" # assigned engineer; "A, B" -> primary is used
+  date_entered: "Date Entered"
+  date_resolved: "Date Resolved"
+  date_closed: "Date Closed"
+  config_item: "Configuration" # the device/CI the ticket is about
+  agreement: "Agreement"
+  actual_hours: "Actual Hours" # summed time entries
+  sla_status: "SLA Status"
+  reopened: "Reopened" # optional: count or 0/1; null if absent
+
+outcomes:
+  sla:
+    mode: "status" # status | duration | duedate
+    breach_values:
+      ["Resolved Late", "Responded Late", "Breached", "Late", "Overdue"]
+    threshold_hours: 48 # used only when mode == duration
+  long_resolution:
+    percentile: 0.90 # "slow" = slower than this pct WITHIN its priority
+  business_hours:
+    enabled: false # true -> measure resolution in business hours
+    start: 8
+    end: 17
+    workdays: [0, 1, 2, 3, 4] # Mon=0 ... Sun=6
+
+repeat_tickets:
+  key: ["company", "config_item", "ticket_type"] # what counts as "the same problem"
+  window_days: 30 # recurrence window
+
+# Backdoor adjustment set for Rung 2/3. These are the variables you believe
+# influence BOTH the treatment (who/what handled it) AND the outcome (breach).
+# Conditioning on them blocks the confounding path. Add priority/type/severity;
+# do NOT add anything caused *by* the treatment (that would bias the estimate).
+causal:
+  outcome: "breached_sla"
+  treatments: ["board", "tech", "config_item"]
+  adjustment_set: ["priority", "ticket_type"]
+  model_numeric: ["actual_hours"] # extra numeric controls for the Rung-3 model

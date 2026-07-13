@@ -1,0 +1,23 @@
+# The fixture is generated, never committed -- run 00_generate_sample.py.
+sample_tickets.csv
+
+# Pipeline artifacts
+outputs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

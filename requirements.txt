@@ -1,0 +1,22 @@
+# Core ladder (rungs 0-3) + org-wide mirror (05). Everything here is needed to
+# reproduce the retractions and the survivor on the synthetic fixture.
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10          # Cramer's V chi-square (01_associate)
+statsmodels>=0.14    # logistic odds ratios / CIs (02_intervene)
+scikit-learn>=1.3    # Rung-3 counterfactual model (cwrca.build_breach_model)
+pyyaml>=6.0          # config loading (cwrca.load_config)
+
+# Optional: lets 01_associate cache its prepared frame as parquet instead of CSV.
+# Nice-to-have, not required.
+pyarrow>=14.0
+
+# ---------------------------------------------------------------------------
+# OPTIONAL EXTRAS -- only for 04_discover.py (Rung 4: structure learning +
+# DoWhy refutation). These are heavy and NOT needed for the core reproductions.
+# Install separately if you want the discovery rung:
+#
+#     pip install causal-learn dowhy
+#
+# 04_discover.py degrades gracefully and prints a skip notice when they're absent.
+# ---------------------------------------------------------------------------
