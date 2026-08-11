@@ -59,7 +59,7 @@ for i in range(N):
     #     Cole's RAW breach rate purely by case-mix (retraction #1, "confounded").
     #   * S. Dunn is the EASY-QUEUE tech -> handed Low/Medium work. Deflates
     #     Dunn's RAW breach rate, so Dunn looks safe until you standardize the
-    #     case-mix and the rate rises (retraction #3, "masked risk").
+    #     case-mix and the rate rises (retraction #2, "masked risk").
     # techs order: [A. Diaz, B. Okoro, C. Lin, D. Park, M. Cole, S. Dunn]
     if priority in ("High", "Critical"):
         tech = RNG.choice(techs, p=[0.125, 0.125, 0.125, 0.125, 0.45, 0.05])
